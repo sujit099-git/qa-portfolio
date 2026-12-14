@@ -166,25 +166,14 @@
   // Skill Level Badge Colors
   // ========================================
   function initSkillBadges() {
-    const badges = document.querySelectorAll('.skill-item__level');
+    const badges = document.querySelectorAll('.skill-chip__level');
 
     badges.forEach((badge) => {
       const level = badge.textContent.trim().toLowerCase();
       badge.classList.remove('level-expert', 'level-advanced', 'level-intermediate', 'level-beginner');
 
-      switch (level) {
-        case 'expert':
-          badge.classList.add('level-expert');
-          break;
-        case 'advanced':
-          badge.classList.add('level-advanced');
-          break;
-        case 'intermediate':
-          badge.classList.add('level-intermediate');
-          break;
-        case 'beginner':
-          badge.classList.add('level-beginner');
-          break;
+      if (level === 'intermediate') {
+        badge.classList.add('level-intermediate');
       }
     });
   }
@@ -195,20 +184,8 @@
   function injectSkillBadgeStyles() {
     const style = document.createElement('style');
     style.textContent = `
-      .skill-item__level.level-expert {
-        background: var(--color-primary-muted);
-        color: var(--color-primary);
-      }
-      .skill-item__level.level-advanced {
-        background: var(--color-secondary);
-        color: white;
-      }
-      .skill-item__level.level-intermediate {
+      .skill-chip__level.level-intermediate {
         background: var(--color-accent);
-        color: var(--color-bg);
-      }
-      .skill-item__level.level-beginner {
-        background: var(--color-text-subtle);
         color: var(--color-bg);
       }
     `;
