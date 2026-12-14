@@ -2,23 +2,23 @@
    CSS Custom Properties (Design Tokens)
    ======================================== */
 :root {
-  /* Colors */
-  --color-bg: #05080a;
-  --color-bg-elevated: #0a1114;
-  --color-bg-card: #0e161a;
-  --color-border: #1a2e24;
-  --color-border-hover: #2d5a44;
-  --color-text: #e2f2e9;
-  --color-text-muted: #8bb39c;
-  --color-text-subtle: #5c8a73;
-  --color-primary: #22c55e;
-  --color-primary-hover: #4ade80;
-  --color-primary-muted: #22c55e22;
-  --color-secondary: #16a34a;
-  --color-secondary-hover: #15803d;
-  --color-accent: #84cc16;
+  /* Colors - Modern Tech Indigo Palette */
+  --color-bg: #0b0f1a;
+  --color-bg-elevated: #111827;
+  --color-bg-card: #1f2937;
+  --color-border: #374151;
+  --color-border-hover: #4b5563;
+  --color-text: #f9fafb;
+  --color-text-muted: #9ca3af;
+  --color-text-subtle: #6b7280;
+  --color-primary: #3b82f6;
+  --color-primary-hover: #60a5fa;
+  --color-primary-muted: rgba(59, 130, 246, 0.1);
+  --color-secondary: #6366f1;
+  --color-secondary-hover: #818cf8;
+  --color-accent: #06b6d4;
   --color-error: #ef4444;
-  --color-success: #22c55e;
+  --color-success: #10b981;
 
   /* Typography */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -144,9 +144,68 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--color-text);
 }
 
-/* ========================================
-   Layout Utilities
-   ======================================== */
+/* Navbar Logo Styling */
+.nav__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.nav__logo svg {
+  width: 32px;
+  height: 32px;
+}
+
+/* About Section Layout Update */
+.about__content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-12);
+  align-items: center;
+}
+
+@media (min-width: 992px) {
+  .about__content {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.about__image-container {
+  position: relative;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.about__image-container::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: -20px;
+  bottom: -20px;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-lg);
+  z-index: -1;
+}
+
+.about__img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  filter: grayscale(20%);
+  transition: filter 0.3s ease;
+}
+
+.about__img:hover {
+  filter: grayscale(0%);
+}
 .container {
   width: 100%;
   max-width: var(--container-max);
