@@ -158,8 +158,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .nav__logo-img {
-  width: 32px;
-  height: 32px;
+  width: 48px;
+  height: 48px;
   object-fit: contain;
 }
 
@@ -168,8 +168,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .nav__logo svg {
-  width: 32px;
-  height: 32px;
+  width: 48px;
+  height: 48px;
 }
 
 /* About Section Layout Update */
