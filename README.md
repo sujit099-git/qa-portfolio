@@ -2,6 +2,10 @@
 
 A clean, professional static portfolio website built with vanilla HTML, CSS, and JavaScript. Designed specifically for QA Test Engineers to showcase test automation, API testing, CI/CD, and performance testing expertise.
 
+**Portfolio URL:** https://sujit099-git.github.io/qa-portfolio/
+
+**Author:** Sujit Kumar Behera — Senior QA Analyst with 6.9 years experience in test automation (Playwright, Selenium), API testing (Postman, REST Assured), mobile testing (BrowserStack), and AI agent testing. Built scalable E2E frameworks for LLM-driven AI systems.
+
 ## Features
 
 - **Modern Design** - Dark theme with teal accent, responsive across all devices
