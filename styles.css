@@ -566,10 +566,28 @@ body {
 }
 
 .nav__logo {
-  font-size: var(--font-size-xl);
-  font-weight: 700;
+  font-size: var(--font-size-base);
+  font-weight: 600;
   color: var(--color-primary);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-decoration: none;
+}
+
+.nav__logo-img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+}
+
+.nav__logo-text {
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  color: var(--color-text);
+  white-space: nowrap;
 }
 
 .nav__links {
@@ -1449,3 +1467,165 @@ body {
 .animate-on-scroll.delay-8 { animation-delay: 800ms; }
 .animate-on-scroll.delay-9 { animation-delay: 900ms; }
 .animate-on-scroll.delay-10 { animation-delay: 1000ms; }
+
+/* ========================================
+   Section Decorative Graphics
+   ======================================== */
+
+/* Hero section background graphics */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  right: -100px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle at center, var(--color-primary) 0%, transparent 70%);
+  border-radius: 50%;
+  opacity: 0.1;
+  z-index: -1;
+}
+
+/* Skills section decorative elements */
+.skills__grid::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(59, 130, 246, 0.05) 50%, transparent 100%);
+  border-radius: var(--radius-xl);
+  pointer-events: none;
+}
+
+/* Projects section decorative elements */
+.projects__grid::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 150px;
+  height: 150px;
+  background: linear-gradient(45deg, var(--color-primary), var(--color-accent));
+  border-radius: 50% 0 50% 50%;
+  opacity: 0.05;
+  z-index: -1;
+}
+
+/* Experience section decorative line */
+.experience__timeline::before {
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+}
+
+/* ========================================
+   Skill Level Badge Variations
+   ======================================== */
+
+.skill-level {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.skill-level[data-level="expert"] {
+  background: linear-gradient(135deg, #10b981, #059669);
+}
+
+.skill-level[data-level="advanced"] {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+}
+
+.skill-level[data-level="intermediate"] {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+.skill-level[data-level="beginner"] {
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+}
+
+/* ========================================
+   Project Card Enhancements with Graphics
+   ======================================== */
+
+.project-card__tag {
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card__tag::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+}
+
+.project-card__highlights {
+  position: relative;
+}
+
+.project-card__highlights::before {
+  content: '🎯';
+  position: absolute;
+  top: -10px;
+  left: 10px;
+  font-size: 1.2rem;
+  background: var(--color-bg-card);
+  border-radius: 50%;
+  padding: 2px;
+  border: 2px solid var(--color-primary);
+}
+
+.project-card__tech span {
+  position: relative;
+  transition: all var(--transition-fast);
+}
+
+.project-card__tech span::after {
+  content: '·';
+  position: absolute;
+  right: -5px;
+  opacity: 0.3;
+}
+
+.project-card__tech span:last-child::after {
+  content: '';
+}
+
+/* Hover glow effect for project cards */
+.project-card:hover {
+  box-shadow: var(--shadow-xl);
+}
+
+.project-card:hover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-xl);
+  padding: 2px;
+  background: linear-gradient(45deg, var(--color-primary), var(--color-accent), var(--color-secondary));
+  opacity: 0;
+  transition: opacity var(--transition-base);
+  z-index: -1;
+}
+
+.project-card:hover::before {
+  opacity: 0.1;
+}
+
+/* Responsive graphic adjustments */
+@media (max-width: 768px) {
+  .hero::before {
+    display: none;
+  }
+
+  .projects__grid::before {
+    display: none;
+  }
+
+  .skills__grid::before {
+    display: none;
+  }
+}
